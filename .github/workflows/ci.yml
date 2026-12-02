@@ -54,7 +54,7 @@ jobs:
       - run: zig build bench -Doptimize=ReleaseFast -- 64 | tee results-ci/bench.jsonl
       - run: ./zig-out/bin/kmerbudget seed --mb 8 --n-rate 0 --out seed.fa
       - run: ./zig-out/bin/kmerbudget scan seed.fa --mask 1100110011001101 --out counts.tsv --budget 500 | tee results-ci/gate.json
-      - uses: actions/upload-artifact@v4
+      - uses: actions/upload-artifact@v7
         with:
           name: x86_64-bench
           path: results-ci/
@@ -70,7 +70,7 @@ jobs:
       - run: zig build -Doptimize=ReleaseFast
       - run: mkdir -p results-ci
       - run: tools/parity/run.sh | tee results-ci/parity.txt
-      - uses: actions/upload-artifact@v4
+      - uses: actions/upload-artifact@v7
         with:
           name: x86_64-parity
           path: results-ci/
